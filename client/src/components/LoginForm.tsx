@@ -1,5 +1,3 @@
-import { Button } from "@/components/ui/button"
-import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { Checkbox } from "@/components/ui/checkbox"
 import {
@@ -12,6 +10,8 @@ import {
 } from "@/components/ui/card"
 import { Lock, LogIn, Mail, Pill } from "lucide-react"
 import { useEffect, useRef } from "react"
+import CustomInput from "./CustomInput"
+import CustomButton from "./CustomButton"
 export default function LoginForm() {
   const inputRef = useRef<HTMLInputElement>(null)
 
@@ -39,79 +39,47 @@ export default function LoginForm() {
         <CardContent>
           <form className="space-y-4">
             {/* The Email Input of Our Login Page */}
-            <div className="relative space-y-2">
-              <Label
-                htmlFor="email"
-                className="text-neutral-900 dark:text-neutral-200"
-              >
-                Email
-              </Label>
-              <Input
-                ref={inputRef}
-                id="email"
-                type="email"
-                placeholder="nasr@example.com"
-                autoComplete="email"
-                className="placeholder:text-md border-neutral-200 bg-white pl-7 placeholder:text-sm dark:border-neutral-800 dark:bg-neutral-900"
-              />
-              <Mail
-                className="absolute top-8 left-1.5 text-gray-300"
-                size={18}
-              />
-            </div>
-
+            <CustomInput
+              ref={inputRef}
+              type="email"
+              placeholder="nasr@example.com"
+              icon={Mail}
+              id="email"
+              label="Email"
+            />
             {/* Password */}
-            <div className="relative space-y-2">
-              <div className="flex items-center justify-between">
-                <Label
-                  htmlFor="password"
-                  className="text-neutral-900 dark:text-neutral-200"
-                >
-                  Password
-                </Label>
-                <a
-                  href="#"
-                  className="text-xs text-neutral-600 underline-offset-4 hover:text-neutral-900 hover:underline dark:text-neutral-400 dark:hover:text-neutral-100"
-                >
-                  Forgot password?
-                </a>
-              </div>
-              <Input
-                id="password"
-                type="password"
+            <div className="relative">
+              <CustomInput
                 placeholder="••••••••"
-                autoComplete="current-password"
-                className="placeholder:text-md border-neutral-200 bg-white pl-7 placeholder:text-sm dark:border-neutral-800 dark:bg-neutral-900"
+                type="password"
+                icon={Lock}
+                label="Password"
+                id="password"
               />
-              <Lock
-                className="absolute top-8 left-1.5 text-gray-300"
-                size={18}
-              />
+              <a
+                href="#"
+                className="absolute top-0 right-0 text-xs text-neutral-600 underline-offset-4 hover:text-neutral-900 hover:underline dark:text-neutral-400 dark:hover:text-neutral-100"
+              >
+                Forgot password?
+              </a>
             </div>
 
             {/* Remember me */}
             <div className="flex items-center space-x-2">
               <Checkbox
                 id="remember"
-
                 className="border-neutral-300 dark:border-neutral-700"
               />
               <Label
                 htmlFor="remember"
-                className="cursor-pointer text-sm font-normal text-neutral-700 dark:text-neutral-300"
+                className="lg:text-md cursor-pointer text-xs font-normal text-neutral-700 dark:text-neutral-300"
               >
                 Remember me for 30 days
               </Label>
             </div>
 
             {/* Submit */}
-            <Button
-              type="submit"
-
-              className="w-full cursor-pointer bg-neutral-900 text-neutral-50 hover:bg-neutral-800 dark:bg-neutral-50 dark:text-neutral-900 dark:hover:bg-neutral-200"
-            >
-              <LogIn /> Sign In
-            </Button>
+            <CustomButton icon={LogIn} label="Sign In" />
           </form>
         </CardContent>
 
