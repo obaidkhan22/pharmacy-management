@@ -8,15 +8,32 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card"
+import { Spinner } from "@/components/ui/spinner"
 import { Lock, LogIn, Mail, Pill } from "lucide-react"
-import { useEffect, useRef } from "react"
-import CustomInput from "./CustomInput"
+import { useEffect } from "react"
 import CustomButton from "./CustomButton"
+import { Controller, useForm } from "react-hook-form"
+import FormInput from "./FormInput"
+import { loginSchema, type LoginFormValues } from "@/schemas/LoginSchema"
+import { zodResolver } from "@hookform/resolvers/zod"
 export default function LoginForm() {
-  const inputRef = useRef<HTMLInputElement>(null)
-
+  const {
+    register,
+    handleSubmit,
+    setFocus,
+    control,
+    formState: { errors, isLoading, isValid, isSubmitting },
+  } = useForm<LoginFormValues>({
+    mode: "onChange",
+    resolver: zodResolver(loginSchema),
+    defaultValues: {
+      email: "",
+      password: "",
+      rememberMe: false,
+    },
+  })
   useEffect(() => {
-    inputRef.current?.focus()
+    setFocus("email")
   }, [])
   return (
     <div className="relative flex min-h-screen w-full items-center justify-center overflow-hidden">
@@ -37,10 +54,18 @@ export default function LoginForm() {
         </CardHeader>
 
         <CardContent>
-          <form className="space-y-4">
+          <form
+            onSubmit={handleSubmit(async (data) => {
+              await new Promise((resolve) => setTimeout(resolve, 2000))
+              console.log(data)
+            })}
+            className="space-y-4"
+          >
             {/* The Email Input of Our Login Page */}
-            <CustomInput
-              ref={inputRef}
+            <FormInput
+              error={errors.email}
+              {...register("email")}
+
               type="email"
               placeholder="nasr@example.com"
               icon={Mail}
@@ -49,7 +74,9 @@ export default function LoginForm() {
             />
             {/* Password */}
             <div className="relative">
-              <CustomInput
+              <FormInput
+                error={errors.password}
+                {...register("password")}
                 placeholder="••••••••"
                 type="password"
                 icon={Lock}
@@ -66,10 +93,19 @@ export default function LoginForm() {
 
             {/* Remember me */}
             <div className="flex items-center space-x-2">
-              <Checkbox
-                id="remember"
-                className="border-neutral-300 dark:border-neutral-700"
+              <Controller
+                name="rememberMe"
+                control={control}
+                render={({ field }) => (
+                  <Checkbox
+                    checked={field.value}
+                    onCheckedChange={field.onChange}
+                    id="remember"
+                    className="border-neutral-300 dark:border-neutral-700"
+                  />
+                )}
               />
+
               <Label
                 htmlFor="remember"
                 className="lg:text-md cursor-pointer text-xs font-normal text-neutral-700 dark:text-neutral-300"
@@ -79,7 +115,19 @@ export default function LoginForm() {
             </div>
 
             {/* Submit */}
-            <CustomButton icon={LogIn} label="Sign In" />
+            <CustomButton
+              icon={LogIn}
+              disabled={isLoading || !isValid}
+              label={
+                isSubmitting ? (
+                  <div className="flex gap-2">
+                    <Spinner /> Signing In...
+                  </div>
+                ) : (
+                  "Sign In"
+                )
+              }
+            />
           </form>
         </CardContent>
 

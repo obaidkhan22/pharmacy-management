@@ -4,7 +4,7 @@ import LoginPage from "./pages/Login"
 export default function App() {
   return (
     <>
-      <ThemeProvider defaultTheme="light" storageKey="theme">
+      <ThemeProvider>
         <LoginPage />
       </ThemeProvider>
     </>
