@@ -17,6 +17,8 @@ import FormInput from "./FormInput"
 import { loginSchema, type LoginFormValues } from "@/schemas/LoginSchema"
 import { zodResolver } from "@hookform/resolvers/zod"
 import { authApi } from "@/lib/api-client"
+import showToast from "@/utils/showToast"
+import getFormatedDate from "@/utils/formatCurrentTime"
 export default function LoginForm() {
   const {
     register,
@@ -34,12 +36,12 @@ export default function LoginForm() {
     },
   })
 
-  const onSubmit = async (data: LoginFormValues) => {
+  const onSubmit = async (formData: LoginFormValues) => {
     try {
-      const res = await authApi.login(data)
-      console.log(res)
-    } catch (error) {
-      console.log(error)
+      const data = await authApi.login(formData)
+      showToast(data.message, getFormatedDate())
+    } catch (error: any) {
+      showToast(error.response?.data.message, getFormatedDate())
     }
   }
   useEffect(() => {

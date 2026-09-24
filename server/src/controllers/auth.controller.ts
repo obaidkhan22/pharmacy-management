@@ -27,7 +27,7 @@ export const login = async (req: Request, res: Response) => {
     if (error instanceof Error && error.message === "Invalid Credentials") {
       return res.status(401).json({
         success: false,
-        message: "Invalid email or password",
+        message: "Invalid Credentials",
       });
     }
 
