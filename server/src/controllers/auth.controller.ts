@@ -23,6 +23,7 @@ export const login = async (req: Request, res: Response) => {
       .status(200)
       .json({ success: true, message: "Successfully login", user });
   } catch (error) {
+    console.log(error);
     if (error instanceof Error && error.message === "Invalid Credentials") {
       return res.status(401).json({
         success: false,

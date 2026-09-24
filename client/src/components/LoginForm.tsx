@@ -16,6 +16,7 @@ import { Controller, useForm } from "react-hook-form"
 import FormInput from "./FormInput"
 import { loginSchema, type LoginFormValues } from "@/schemas/LoginSchema"
 import { zodResolver } from "@hookform/resolvers/zod"
+import { authApi } from "@/lib/api-client"
 export default function LoginForm() {
   const {
     register,
@@ -32,6 +33,15 @@ export default function LoginForm() {
       rememberMe: false,
     },
   })
+
+  const onSubmit = async (data: LoginFormValues) => {
+    try {
+      const res = await authApi.login(data)
+      console.log(res)
+    } catch (error) {
+      console.log(error)
+    }
+  }
   useEffect(() => {
     setFocus("email")
   }, [])
@@ -56,8 +66,7 @@ export default function LoginForm() {
         <CardContent>
           <form
             onSubmit={handleSubmit(async (data) => {
-              await new Promise((resolve) => setTimeout(resolve, 2000))
-              console.log(data)
+              await onSubmit(data)
             })}
             className="space-y-4"
           >

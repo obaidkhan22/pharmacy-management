@@ -11,7 +11,5 @@ export const generateAccessToken = (
 ) => {
   return jwt.sign(payload, process.env.JWT_SECRET || "Obaidullah Totakhail", {
     expiresIn,
-    issuer: process.env.JWT_ISSURE,
-    audience: process.env.JWT_AUDIENCE,
   });
 };
