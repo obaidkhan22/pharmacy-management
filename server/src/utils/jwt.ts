@@ -1,6 +1,6 @@
 import jwt, { SignOptions } from "jsonwebtoken";
 
-interface JwtPayload {
+export interface JwtPayload {
   userId: number;
   role: "ADMIN" | "PHARMACIST";
 }

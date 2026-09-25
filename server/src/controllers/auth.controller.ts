@@ -1,6 +1,7 @@
 import { Request, Response } from "express";
-import { loginSchema } from "../validations/auth.validation";
+import { prisma } from "../config/prisma";
 import { loginUser } from "../services/auth.service";
+import { loginSchema } from "../validations/auth.validation";
 
 export const login = async (req: Request, res: Response) => {
   try {
@@ -42,5 +43,26 @@ export const login = async (req: Request, res: Response) => {
       success: false,
       message: "Something went wrong",
     });
+  }
+};
+
+export const getMe = async (req: Request, res: Response) => {
+  try {
+    const { userId } = req.user!;
+    const user = await prisma.user.findUnique({
+      where: { id: userId },
+    });
+    if (!user)
+      return res
+        .status(404)
+        .json({ message: "User not found", success: false });
+    return res.status(200).json({
+      message: "Current user fetched successfully",
+      user: { ...user, password: undefined },
+    });
+  } catch (error) {
+    return res
+      .status(500)
+      .json({ message: "Internal server error", success: false });
   }
 };
