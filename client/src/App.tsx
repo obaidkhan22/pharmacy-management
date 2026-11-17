@@ -1,14 +1,15 @@
-import { ThemeProvider } from "./components/theme-provider"
-import { Toaster } from "./components/ui/toast"
+import { BrowserRouter, Route, Routes } from "react-router-dom"
 import LoginPage from "./pages/Login"
-
+import AdminDashboard from "./pages/AdminDashboard"
 export default function App() {
   return (
     <>
-      <ThemeProvider>
-        <Toaster />
-        <LoginPage />
-      </ThemeProvider>
+      <BrowserRouter>
+        <Routes>
+          <Route path="/admin" element={<AdminDashboard />} />
+          <Route path="/login" element={<LoginPage />} />
+        </Routes>
+      </BrowserRouter>
     </>
   )
 }
