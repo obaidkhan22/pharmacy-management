@@ -19,9 +19,7 @@ import { zodResolver } from "@hookform/resolvers/zod"
 import { authApi } from "@/lib/api-client"
 import showToast from "@/utils/showToast"
 import getFormatedDate from "@/utils/formatCurrentTime"
-import { useNavigate } from "react-router-dom"
 export default function LoginForm() {
-  const navigate = useNavigate()
   const {
     register,
     handleSubmit,
@@ -42,7 +40,6 @@ export default function LoginForm() {
     try {
       const data = await authApi.login(formData)
       showToast(data.message, getFormatedDate())
-      navigate(`${data.user.role === "ADMIN" ? "/admin" : "/pharmacist"}`)
     } catch (error: any) {
       showToast(error.response?.data.message, getFormatedDate())
     }
