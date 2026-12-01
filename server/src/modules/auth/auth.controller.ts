@@ -1,7 +1,7 @@
 import { Request, Response } from "express";
-import { prisma } from "../config/prisma";
-import { loginUser } from "../services/auth.service";
-import { loginSchema } from "../validations/auth.validation";
+import { prisma } from "../../config/prisma";
+import { loginUser } from "./auth.service";
+import { loginSchema } from "./auth.validation";
 
 export const login = async (req: Request, res: Response) => {
   try {

@@ -1,6 +1,6 @@
 import express, { Application } from "express";
 import dotenv from "dotenv";
-import authRoutes from "./routes/auth.routes";
+import authRoutes from "./modules/auth/auth.routes";
 import cookieParser from "cookie-parser";
 import cors from "cors";
 dotenv.config();

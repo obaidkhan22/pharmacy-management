@@ -1,6 +1,6 @@
-import { prisma } from "../config/prisma";
-import { generateAccessToken } from "../utils/jwt";
-import { LoginInput } from "../validations/auth.validation";
+import { prisma } from "../../config/prisma";
+import { generateAccessToken } from "../../utils/jwt";
+import { LoginInput } from "./auth.validation";
 import bcrypt from "bcrypt";
 
 export const loginUser = async (userData: LoginInput) => {
