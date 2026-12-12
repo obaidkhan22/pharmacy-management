@@ -1,7 +1,6 @@
 import { NextFunction, Request, Response } from "express";
 import { prisma } from "../../config/prisma";
 import { loginUser } from "./auth.service";
-import { loginSchema } from "./auth.validation";
 
 
 /**
@@ -13,15 +12,7 @@ import { loginSchema } from "./auth.validation";
  */
 export const login = async (req: Request, res: Response,next:NextFunction) => {
   try {
-    const result = loginSchema.safeParse(req.body);
-    if (!result.success)
-      return res.status(400).json({
-        success: false,
-        message: "Invalid login data",
-        error: result.error.flatten().fieldErrors,
-      });
-
-    const { accessToken, rememberMe, user } = await loginUser(result.data);
+    const { accessToken, rememberMe, user } = await loginUser(req.body);
     res.cookie("accessToken", accessToken, {
       httpOnly: true,
       sameSite: "lax",
@@ -32,7 +23,6 @@ export const login = async (req: Request, res: Response,next:NextFunction) => {
       .status(200)
       .json({ success: true, message: "Successfully login", user });
   } catch (error) {
-    console.log(error);
     if (error instanceof Error && error.message === "Invalid Credentials") {
       return res.status(401).json({
         success: false,

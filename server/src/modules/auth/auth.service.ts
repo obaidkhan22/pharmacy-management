@@ -1,9 +1,9 @@
 import { prisma } from "../../config/prisma";
+import { Login } from "../../types/auth.types";
 import { generateAccessToken } from "../../utils/jwt";
-import { LoginInput } from "./auth.validation";
 import bcrypt from "bcrypt";
 
-export const loginUser = async (userData: LoginInput) => {
+export const loginUser = async (userData: Login) => {
   const { email, password, rememberMe } = userData;
 
   const user = await prisma.user.findUnique({
