@@ -39,3 +39,15 @@ export const loginUser = async (userData: Login) => {
     rememberMe,
   };
 };
+
+
+export const getCurrentUser = async(userId:number)=>{
+
+  const currentUser  = await prisma.user.findUnique({
+    where:{id:userId}
+  })
+
+  if(!currentUser) throw new Error("User not found")
+  
+  return currentUser
+}

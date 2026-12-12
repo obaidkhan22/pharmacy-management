@@ -1,6 +1,6 @@
 import { NextFunction, Request, Response } from "express";
 import { prisma } from "../../config/prisma";
-import { loginUser } from "./auth.service";
+import { getCurrentUser, loginUser } from "./auth.service";
 
 
 /**
@@ -49,17 +49,10 @@ export const login = async (req: Request, res: Response,next:NextFunction) => {
  */
 export const getMe = async (req: Request, res: Response,next:NextFunction) => {
   try {
-    const { userId } = req.user!;
-    const user = await prisma.user.findUnique({
-      where: { id: userId },
-    });
-    if (!user)
-      return res
-        .status(404)
-        .json({ message: "User not found", success: false });
+    const currentUser = await getCurrentUser(req.user?.userId!)
     return res.status(200).json({
       message: "Current user fetched successfully",
-      user: { ...user, password: undefined },
+      user: { ...currentUser, password: undefined },
     });
   } catch (error) {
     next(error);
