@@ -4,6 +4,7 @@ import authRoutes from "./modules/auth/auth.routes";
 import cookieParser from "cookie-parser";
 import cors from "cors";
 import errorMiddleware from "./middlewares/error.middleware";
+import notFoundMiddleware from "./middlewares/not-found.middleware";
 dotenv.config();
 const app: Application = express();
 app.use(
@@ -16,6 +17,7 @@ app.use(
 app.use(cookieParser());
 app.use(express.json());
 app.use("/api/auth", authRoutes);
+app.use(notFoundMiddleware);
 app.use(errorMiddleware);
 
 export default app;
