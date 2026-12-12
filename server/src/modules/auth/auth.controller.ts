@@ -1,4 +1,4 @@
-import { Request, Response } from "express";
+import { NextFunction, Request, Response } from "express";
 import { prisma } from "../../config/prisma";
 import { loginUser } from "./auth.service";
 import { loginSchema } from "./auth.validation";
@@ -11,7 +11,7 @@ import { loginSchema } from "./auth.validation";
  * @endpoint /api/auth/login
  * 
  */
-export const login = async (req: Request, res: Response) => {
+export const login = async (req: Request, res: Response,next:NextFunction) => {
   try {
     const result = loginSchema.safeParse(req.body);
     if (!result.success)
@@ -47,10 +47,7 @@ export const login = async (req: Request, res: Response) => {
       });
     }
 
-    return res.status(500).json({
-      success: false,
-      message: "Something went wrong",
-    });
+    next(error);
   }
 };
 
@@ -60,7 +57,7 @@ export const login = async (req: Request, res: Response) => {
  * @description Get current user
  * @endpoint /api/auth/me
  */
-export const getMe = async (req: Request, res: Response) => {
+export const getMe = async (req: Request, res: Response,next:NextFunction) => {
   try {
     const { userId } = req.user!;
     const user = await prisma.user.findUnique({
@@ -75,17 +72,15 @@ export const getMe = async (req: Request, res: Response) => {
       user: { ...user, password: undefined },
     });
   } catch (error) {
-    return res
-      .status(500)
-      .json({ message: "Internal server error", success: false });
+    next(error);
   }
 };
 
-export const logout = async (req: Request, res: Response) => {
+export const logout = async (req: Request, res: Response,next:NextFunction) => {
   try {
     res.clearCookie("accessToken");
     return res.status(200).json({ message: "Successfully logged out", success: true });
   } catch (error) {
-    return res.status(500).json({ message: "Internal server error", success: false });
+    next(error);
   }
 };
