@@ -3,6 +3,14 @@ import { prisma } from "../../config/prisma";
 import { loginUser } from "./auth.service";
 import { loginSchema } from "./auth.validation";
 
+
+/**
+ * @method POST - Login user
+ * @access public
+ * @description Login user
+ * @endpoint /api/auth/login
+ * 
+ */
 export const login = async (req: Request, res: Response) => {
   try {
     const result = loginSchema.safeParse(req.body);
@@ -46,6 +54,12 @@ export const login = async (req: Request, res: Response) => {
   }
 };
 
+/**
+ * @method GET - Get current user
+ * @access protected
+ * @description Get current user
+ * @endpoint /api/auth/me
+ */
 export const getMe = async (req: Request, res: Response) => {
   try {
     const { userId } = req.user!;
@@ -64,5 +78,14 @@ export const getMe = async (req: Request, res: Response) => {
     return res
       .status(500)
       .json({ message: "Internal server error", success: false });
+  }
+};
+
+export const logout = async (req: Request, res: Response) => {
+  try {
+    res.clearCookie("accessToken");
+    return res.status(200).json({ message: "Successfully logged out", success: true });
+  } catch (error) {
+    return res.status(500).json({ message: "Internal server error", success: false });
   }
 };
