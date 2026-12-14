@@ -8,13 +8,11 @@ export const createCategoryController = async (
 ) => {
   try {
     const category = await createCategory(req.body);
-    return res
-      .status(201)
-      .json({
-        message: "Category added successfully.",
-        success: true,
-        data: { category },
-      });
+    return res.status(201).json({
+      message: "Category added successfully.",
+      success: true,
+      data: { category },
+    });
   } catch (error) {
     next(error);
   }
