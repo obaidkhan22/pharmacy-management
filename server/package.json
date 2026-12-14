@@ -23,8 +23,7 @@
     "express-validator": "^7.3.2",
     "jsonwebtoken": "^9.0.3",
     "nodemon": "^3.1.11",
-    "save-dev": "^0.0.1-security",
-    "zod": "^4.6.5"
+    "save-dev": "^0.0.1-security"
   },
   "devDependencies": {
     "@types/bcrypt": "^6.0.0",
